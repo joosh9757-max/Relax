@@ -1,0 +1,14 @@
+# 비밀값은 절대 올리지 않는다
+.env
+.env.*
+!.env.example
+
+# 로컬 실행 산출물
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+store.json
+*.corrupt
+.DS_Store

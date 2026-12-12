@@ -1,0 +1,32 @@
+# Render Blueprint — 무료 플랜($0/month) 웹 서비스 1개
+# Render 대시보드 → New → Blueprint → 이 저장소를 고르면 아래 설정으로 만들어집니다.
+services:
+  - type: web
+    name: ai-office-relay
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: ALLOWED_EMAILS
+        sync: false
+      - key: RELAY_SHARED_KEY
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: RELAY_DATA_FILE
+        value: /tmp/ai-office-relay/store.json
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "120"
+      - key: MAX_ITEMS
+        value: "100"
