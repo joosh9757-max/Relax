@@ -94,7 +94,7 @@ def make_app(tmp_path):
             session_ttl_seconds=overrides.pop("session_ttl_seconds", 24 * 60 * 60),
             rate_limit_per_minute=overrides.pop("rate_limit_per_minute", 1000),
             max_items=overrides.pop("max_items", 100),
-            allowed_origins=("*",),
+            allowed_origins=overrides.pop("allowed_origins", ("*",)),
         )
         app = create_app(settings)
         app.state.google_verifier = GoogleVerifier(settings, client_factory=_mock_factory)

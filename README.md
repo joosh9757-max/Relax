@@ -23,7 +23,7 @@ app/
   errors.py    오류 타입(ApiError / AuthError / RateLimitError)
   timeutil.py  UTC ISO 8601 도우미
 muse_relay.py  유즈·피클용 CLI 도우미(signal·pending·reply·feed·send)
-tests/         pytest 65개
+tests/         pytest 68개
 render.yaml    Render Blueprint (free, $0/month)
 .env.example   환경변수 예시(더미 값)
 ```
@@ -142,10 +142,10 @@ python muse_relay.py send --message "고양이 굿즈 라인업 기획" --meetin
 
 ```bash
 pip install -r requirements-dev.txt
-pytest            # 65 passed
+pytest            # 68 passed
 ```
 
 Google 호출은 `httpx.MockTransport`로 대체하므로 네트워크 없이 aud/email/만료/서명 경로를
 그대로 검증합니다. 커버 범위: 로그인·세션·공유키 인증, signal/send/pending/reply/ack/feed,
 4턴 회의 완주와 턴 전환, 중복 답변 멱등성, 대기 턴 중복 방지, `meeting_turns` 422,
-분당 요청 제한 429, 저장소 원자성·100건 보존·손상 파일 복구.
+분당 요청 제한 429, 저장소 원자성·100건 보존·손상 파일 복구, GitHub Pages용 CORS 프리플라이트.
